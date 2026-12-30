@@ -1,0 +1,10 @@
+private/
+*.face.json
+*.humanoit
+*.raz.json
+*.png
+*.jpg
+*.webp
+*.jpeg
+.env*
+__pycache__/
