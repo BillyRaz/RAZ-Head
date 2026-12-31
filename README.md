@@ -1,10 +1,10 @@
 # RAZ Head
 
-A local three-view facial sculpting experiment for RAZ Studio. Version 0.1 compares portraits with an existing character and proposes six Humanoit slider changes. No generated views, head mesh, uploads or server. The MetaHuman component currently checks editor capabilities only.
+A local three-view facial sculpting experiment for RAZ Studio. Version 0.1 compares portraits with an existing character and proposes six Humanoit slider changes. No generated views, head mesh, uploads or server. The desktop modules separately support experimental native editing.
 
 ## Experimental multiview native backend
 
-See [FITTING.md](FITTING.md) for the new asynchronous, region-balanced, regression-gated fitting core with independent geometry and appearance stages. This is not yet wired to live native editors or image detectors. [NATIVE.md](NATIVE.md) documents the existing native experiments. Use the updated [agent skill](skills/raz-head/SKILL.md) for desktop integration and visual acceptance. The following browser guide describes the legacy 0.1 prototype.
+See [FITTING.md](FITTING.md) for the new asynchronous, region-balanced, regression-gated fitting core with independent geometry and appearance stages. The optional desktop adapters and local contour tools require editor transport, reviewed landmarks and camera setup. [NATIVE.md](NATIVE.md) documents the existing native experiments. Use the updated [agent skill](skills/raz-head/SKILL.md) for desktop integration and visual acceptance. The following browser guide describes the legacy 0.1 prototype.
 
 ## Start on Windows
 

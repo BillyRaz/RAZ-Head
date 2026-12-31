@@ -30,3 +30,7 @@ Use authorized local inputs and duplicate editable characters. No generated or r
 - Render front, both profiles and an extra three-quarter holdout view, same framing, before/after. Include reference overlays and per-region residuals, accepted/rejected controls and numeric baseline/end results. No single aggregate score proves likeness.
 - Apply reviewed candidate to a separate duplicate, save through native facilities, reopen and verify values and captures. Test blink, gaze, smile and jaw when rigged; note unrigged or unavailable checks. Do not overwrite originals or mark production-approved without artist review.
 - Keep private outputs locally. Commit only generic code, documentation and synthetic tests.
+
+## V0.2 integration checks
+
+Read FITTING.md for the native-session.js host contract. Confirm active duplicate identity and readback before probing. Use observations.py overlays to check calibration and reject lost points or camera drift. Keep the same capture registration across passes and reserve independent landmarks before measuring. Save the complete response columns privately. Treat projection.py predictions as unverified until checked against real renders. On incomplete evidence, report missing regions, preserve the prior checkpoint, and never label diagnostic scores as accepted changes. Check whether a texture request invokes cloud synthesis before starting it.
