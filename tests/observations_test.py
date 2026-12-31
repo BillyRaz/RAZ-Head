@@ -30,3 +30,13 @@ assert appearance(frame,frame[:,:,0]>0)['L']>10
 rows=trace(frame,[dict(id='a',region='nose',points=[[18,23],[18,25],[18,27]],held=[1],confidence=.8)])
 assert rows[1]['holdout'] and abs(rows[1]['xy'][0]-19)<=1
 print('Camera, alignment, registration rejection, optical flow, contour and Lab checks passed')
+from projection import response, propose
+keys,j=response(dict(base=[0,0],h=1,samples={'x':[[1,1],[-1,-1]],'y':[[1,0],[-1,0]]}),lambda x:x)
+features=[dict(view='front',region='jaw',id=str(i),target=x,confidence=1,tolerance=1,holdout=i==1)
+          for i,x in enumerate([4,-100])]
+args=keys,j,features,{'0':0},[['x'],['y']],{'x':[-1,1],'y':[-5,5]},.001
+delta=propose(*args)
+assert np.allclose([delta['x'],delta['y']],[1,3],atol=.001)
+features[1]['target']=100
+assert delta==propose(*args)
+print('Projected staged solve, limits and holdout independence passed')

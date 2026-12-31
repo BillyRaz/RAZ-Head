@@ -32,6 +32,7 @@ async function run(adapter,spec,options={}){
   let seq=0
   async function capture(){
     await checkProtection()
+    const expected=structuredClone(await adapter.read())
     const data=await adapter.capture({stage:spec.stage,sequence:++seq})
     // A capture must be for the requested state and identify all three views.
     // This validates metadata, not visual authenticity. Native adapters must
@@ -39,6 +40,7 @@ async function run(adapter,spec,options={}){
     if(data?.sequence!==seq||!data.frames||VIEWS.some(v=>typeof data.frames[v]!=='string'||!data.frames[v]))
       throw Error('Missing or stale capture evidence')
     await checkProtection()
+    if(!same(expected,await adapter.read()))throw Error('State changed during capture')
     return {values:data.values,frames:data.frames,score:score(spec,data.values,{requireCoverage})}
   }
   const history=[]
@@ -75,7 +77,10 @@ async function run(adapter,spec,options={}){
         d[j]=Math.max(col.lo,Math.min(col.hi,old+(dot(col.a,residual)-ridge*old)/(dot(col.a,col.a)+ridge)))
         col.a.forEach((x,i)=>residual[i]-=x*(d[j]-old))
       }
-      const row={pass,before:current.score,probes:columns.map(x=>x.c.id),trials:[],accepted:false}
+      const response=columns.map(({c,range,a})=>({
+        id:c.id,derivative:Object.fromEntries(train.map((f,i)=>[f.id,a[i]*f.tolerance/range]))
+      }))
+      const row={pass,before:current.score,probes:columns.map(x=>x.c.id),response,trials:[],accepted:false}
       history.push(row)
       for(const scale of [1,.5,.25,.125]){
         const trial={...state}
